@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>{{ course.name }}</title>
+    <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css">
+</head>
+<body>
+    <nav class="navbar navbar-light bg-light">
+        <div class="container">
+            <a class="navbar-brand" href="{% url 'onlinecourse:index' %}">Online Course</a>
+        </div>
+    </nav>
+
+    <div class="container mt-4">
+        <div class="card mb-4">
+            <div class="card-body">
+                <h2 class="card-title">{{ course.name }}</h2>
+                <p class="card-text">{{ course.description }}</p>
+            </div>
+        </div>
+
+        <h4 class="mb-3">Lessons</h4>
+        {% if course.lesson_set.all %}
+            <div class="list-group">
+                {% for lesson in course.lesson_set.all %}
+                    <div class="list-group-item">
+                        <h5 class="mb-1">{{ lesson.title }}</h5>
+                        <p class="mb-0">{{ lesson.content }}</p>
+                    </div>
+                {% endfor %}
+            </div>
+        {% else %}
+            <div class="alert alert-info">No lessons available for this course yet.</div>
+        {% endif %}
+    </div>
+</body>
+</html>
